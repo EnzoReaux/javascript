@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire de contact</title>
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+    <h1>Formulaire de contact</h1>
+
+    <form action="merci.html" method="get">
+        <!-- Partie coordonnées -->
+        <fieldset>
+            <legend>Vos coordonnées</legend>
+
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" size="20" minlength="2" maxlength="30" required placeholder="Votre nom">
+            <div class="error" id="nom-error"></div>
+            <br><br>
+
+            <label for="prenom">Prénom :</label>
+            <input type="text" id="prenom" name="prenom" size="20" minlength="2" maxlength="30" required placeholder="Votre prénom">
+            <div class="error" id="prenom-error"></div>
+            <br><br>
+
+            <label for="email">Email :</label>
+            <input type="email" id="email" name="email" size="20" minlength="2" maxlength="50" required placeholder="exemple@mail.com">
+            <div class="error" id="email-error"></div>
+            <br><br>
+
+            <label for="tel">Téléphone :</label>
+            <input type="tel" id="tel" name="tel" size="20"
+                   pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}\.[0-9]{2}"
+                   required placeholder="ex : 06.12.34.56.78">
+            <div class="error" id="tel-error"></div>
+
+        </fieldset>
+
+        <!-- Partie message -->
+        <fieldset>
+            <legend>Votre message</legend>
+
+            <label for="sujet">Sujet :</label>
+            <select id="sujet" name="sujet" required>
+                <option value="">-- Sélectionnez un sujet --</option>
+                <option value="info">Information</option>
+                <option value="support">Support</option>
+                <option value="autre">Autre</option>
+            </select>
+            <div class="error" id="sujet-error"></div>
+
+            <br><br>
+
+            <label for="message">Message :</label><br>
+            <textarea id="message" name="message" rows="5" cols="40"
+                      minlength="10" maxlength="500" required
+                      placeholder="Saisissez votre message ici..."></textarea>
+            <div class="error" id="message-error"></div>
+
+        </fieldset>
+
+        <!-- Validation -->
+        <fieldset>
+            <legend>Validation</legend>
+
+            <input type="checkbox" id="cgu" name="cgu" required>
+            <label for="cgu">J’accepte que mes données soient utilisées pour ce contact</label>
+            <div class="error" id="checkbox-error"></div>
+            <br><br>
+
+            <button type="submit">Envoyer</button>
+            <button type="reset">Annuler</button>
+        </fieldset>
+    </form>
+    <script src="verification.js"></script>
+</body>
+</html>
